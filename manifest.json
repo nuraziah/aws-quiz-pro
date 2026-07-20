@@ -1,0 +1,11 @@
+{
+  "name":"AWS Quiz Pro",
+  "short_name":"AWS Quiz",
+  "description":"Fast, offline-friendly AWS certification study.",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#070b14",
+  "theme_color":"#0b1120",
+  "icons":[{"src":"assets/icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

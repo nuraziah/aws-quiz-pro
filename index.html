@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1120">
+  <meta name="description" content="A fast, offline-friendly certification quiz study app.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>AWS Quiz Pro</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-row">
+      <button id="palette-toggle" class="icon-button" aria-label="Open question palette" title="Question palette (J)">&#9776;</button>
+      <div><h1 id="app-title">AWS Quiz Pro</h1><p id="position">Loading questions...</p></div>
+      <button id="install-button" class="install-button" hidden>Install</button>
+    </div>
+    <div class="progress-track" role="progressbar" aria-label="Completion progress" aria-valuemin="0" aria-valuemax="100"><span id="progress-bar"></span></div>
+    <div class="stats" aria-label="Study statistics">
+      <span><strong id="correct-count">0</strong> Correct</span>
+      <span><strong id="wrong-count">0</strong> Wrong</span>
+      <span><strong id="bookmark-count">0</strong> Bookmarks</span>
+      <span><strong id="completion">0%</strong> Complete</span>
+    </div>
+  </header>
+
+  <div id="scrim" class="scrim" hidden></div>
+  <aside id="palette" class="palette" aria-label="Question palette" aria-hidden="true">
+    <div class="palette-heading"><h2>Questions</h2><button id="palette-close" class="icon-button" aria-label="Close question palette">&times;</button></div>
+    <label class="search-label"><span>Search</span><input id="search" type="search" placeholder="Number, keyword, or service" autocomplete="off"></label>
+    <div id="filters" class="filters" role="group" aria-label="Filter questions">
+      <button class="active" data-filter="all">All</button><button data-filter="wrong">Wrong</button><button data-filter="correct">Correct</button>
+      <button data-filter="bookmarked">Bookmarked</button><button data-filter="review">Review Later</button><button data-filter="unattempted">Not Attempted</button>
+    </div>
+    <div class="legend"><span><i class="dot correct"></i>Correct</span><span><i class="dot wrong"></i>Wrong</span><span>&#9733; Bookmark</span><span><i class="dot review"></i>Review</span><span><i class="dot neutral"></i>New</span></div>
+    <div id="question-grid" class="question-grid"></div>
+    <p id="no-results" class="empty" hidden>No matching questions.</p>
+  </aside>
+
+  <main>
+    <section id="error-panel" class="card error" hidden></section>
+    <article id="quiz-card" class="card" aria-live="polite">
+      <div class="question-meta"><span id="question-id" class="eyebrow"></span><span id="multi-hint" class="multi-hint"></span></div>
+      <h2 id="question-text" class="question-text">Loading...</h2>
+      <form id="answers" class="answers"></form>
+      <section id="result" class="result" hidden>
+        <div id="result-banner" class="result-banner"></div>
+        <div class="result-grid">
+          <div><h3>Correct Answer</h3><p id="correct-answer"></p></div>
+          <div><h3>Community Vote</h3><p id="community-vote"></p></div>
+        </div>
+        <h3>Why this answer is correct</h3><p id="correct-explanation"></p>
+        <div id="wrong-section"><h3>Why not the others</h3><ul id="wrong-explanations"></ul></div>
+      </section>
+    </article>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Question navigation">
+    <button id="previous">&#8592; <span>Previous</span></button>
+    <button id="bookmark"><span class="nav-icon">&#9734;</span><span>Bookmark</span></button>
+    <button id="review"><span class="nav-icon">&#9711;</span><span>Review Later</span></button>
+    <button id="check" class="primary">Check Answer</button>
+    <button id="next"><span>Next</span> &#8594;</button>
+  </nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
